@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner | Indian Constitution</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #141414;
+            --bg-section: #1f1f1f;
+            --deep-green: #1a3c34;
+            --forest-green: #2d5a4a;
+            --gold: #c9a227;
+            --light-gold: #d4af37;
+            --cream: #f5f0e8;
+            --ivory: #fffef9;
+            --burgundy: #722f37;
+            --dark-burgundy: #4a1c23;
+            --champagne: #f7e7ce;
+            --charcoal: #2c2c2c;
+            --text-primary: #e8e4dc;
+            --text-secondary: #a89f91;
+            --border-dark: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: 40px 20px;
+            padding-right: 100px;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* POPUP OVERLAY */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: all 0.3s ease;
+        }
+
+        .popup-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .popup-box {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(201, 162, 39, 0.1);
+            animation: popupSlide 0.4s ease;
+        }
+
+        @keyframes popupSlide {
+            from {
+                transform: translateY(-30px) scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 35px;
+            height: 35px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-dark);
+            border-radius: 50%;
+            color: var(--text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-close:hover {
+            background: var(--burgundy);
+            border-color: var(--burgundy);
+            color: var(--ivory);
+            transform: rotate(90deg);
+        }
+
+        .popup-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .popup-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--burgundy), var(--dark-burgundy));
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .popup-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ivory);
+            margin-bottom: 15px;
+        }
+
+        .popup-title span {
+            color: var(--gold);
+        }
+
+        .popup-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .popup-features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .popup-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .popup-feature-icon {
+            color: var(--gold);
+        }
+
+        .popup-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--light-gold));
+            color: var(--bg-primary);
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .popup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.4);
+        }
+
+        .popup-btn-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .popup-btn:hover .popup-btn-arrow {
+            transform: translateX(5px);
+        }
+
+        .popup-skip {
+            display: block;
+            margin-top: 20px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .popup-skip:hover {
+            color: var(--gold);
+        }
+
+        /* FLOATING NOTES LINK - BOTTOM LEFT */
+        .floating-notes-link {
+            position: fixed;
+            bottom: 30px;
+            left: 7px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--deep-green), var(--forest-green));
+            border: 2px solid var(--gold);
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes floatPulse {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .floating-notes-link:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 35px rgba(201, 162, 39, 0.3);
+            animation: none;
+        }
+
+        .floating-notes-icon {
+            font-size: 1.3rem;
+        }
+
+        .floating-notes-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .floating-notes-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .floating-notes-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .floating-notes-arrow {
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .floating-notes-link:hover .floating-notes-arrow {
+            transform: translateX(5px);
+        }
+
+        /* VERTICAL PROGRESS BAR - RIGHT SIDE */
+        .progress-sidebar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0a1f1a 0%, var(--deep-green) 50%, #0a1f1a 100%);
+            border-left: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 10px;
+            z-index: 1000;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            gap: 15px;
+        }
+
+        .progress-sidebar::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h20v20H0z' fill='none'/%3E%3Ccircle cx='10' cy='10' r='1' fill='rgba(201,162,39,0.05)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .progress-percentage {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(201, 162, 39, 0.5);
+        }
+
+        .progress-bar-vertical {
+            width: 12px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column-reverse;
+        }
+
+        .progress-fill-vertical {
+            width: 100%;
+            background: linear-gradient(0deg, var(--burgundy), var(--gold), var(--light-gold));
+            border-radius: 10px;
+            transition: height 0.5s ease;
+            height: 0%;
+            box-shadow: 0 0 20px rgba(201, 162, 39, 0.6);
+            position: relative;
+        }
+
+        .progress-fill-vertical::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--ivory);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        .progress-count {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px;
+            background: linear-gradient(135deg, #0f2922 0%, #1a3c34 50%, #0f2922 100%);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--gold);
+            position: relative;
+        }
+
+        header::before {
+            content: "✦";
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ivory);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        /* FLOATING BUTTON */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--gold), var(--light-gold));
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(201, 162, 39, 0.6);
+        }
+
+        .scroll-top-btn::before {
+            content: "↑";
+            font-size: 24px;
+            color: var(--bg-primary);
+            font-weight: bold;
+        }
+
+        .time-block {
+            background: var(--bg-card);
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--border-dark);
+            overflow: hidden;
+        }
+
+        .time-header {
+            background: linear-gradient(90deg, var(--burgundy) 0%, var(--dark-burgundy) 100%);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .time-header h2 {
+            color: var(--ivory);
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .time-badge {
+            background: var(--gold);
+            color: var(--bg-primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .chapter-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--border-dark);
+            background: var(--bg-secondary);
+        }
+
+        .chapter-section:nth-child(odd) {
+            background: var(--bg-card);
+        }
+
+        .chapter-section:last-child {
+            border-bottom: none;
+        }
+
+        .chapter-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chapter-title::before {
+            content: "◆";
+            color: var(--burgundy);
+            font-size: 12px;
+        }
+
+        .marks-badge {
+            background: linear-gradient(135deg, var(--forest-green), var(--deep-green));
+            color: var(--gold);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--gold);
+        }
+
+        .task-list {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 14px 10px;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .task-item:hover {
+            background: rgba(201, 162, 39, 0.05);
+            padding-left: 15px;
+        }
+
+        .checkbox-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            appearance: none;
+            width: 26px;
+            height: 26px;
+            border: 2px solid var(--gold);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:hover {
+            box-shadow: 0 0 15px rgba(201, 162, 39, 0.4);
+            transform: scale(1.05);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked {
+            background: linear-gradient(135deg, var(--gold), var(--light-gold));
+            border-color: var(--gold);
+        }
+
+        .checkbox-wrapper input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--bg-primary);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            opacity: 0.6;
+        }
+
+        .task-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(201, 162, 39, 0.25) 0%, rgba(201, 162, 39, 0.1) 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--gold);
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .important {
+            color: #e07a7a;
+            font-weight: 600;
+        }
+
+        .rules-section {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid var(--border-dark);
+            border-left: 5px solid var(--burgundy);
+        }
+
+        .rules-section h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            padding: 10px;
+            border-radius: 5px;
+            background: var(--bg-secondary);
+        }
+
+        .rule-item.do {
+            border-left: 3px solid var(--forest-green);
+        }
+
+        .rule-item.dont {
+            border-left: 3px solid var(--burgundy);
+        }
+
+        .rule-item.do::before {
+            content: "✓";
+            color: #5cb85c;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .rule-item.dont::before {
+            content: "✗";
+            color: #e07a7a;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: var(--text-secondary);
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .decorative-line {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 15px auto;
+        }
+
+        /* Scrollbar styling for dark mode */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--light-gold);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-right: 70px;
+                padding-left: 15px;
+            }
+
+            .progress-sidebar {
+                width: 60px;
+                padding: 20px 5px;
+            }
+
+            .progress-bar-vertical {
+                height: 200px;
+                width: 10px;
+            }
+
+            .progress-percentage {
+                font-size: 1.1rem;
+            }
+
+            .progress-count {
+                font-size: 0.75rem;
+            }
+
+            .scroll-top-btn {
+                right: 75px;
+                width: 45px;
+                height: 45px;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+
+            .chapter-title {
+                font-size: 1.1rem;
+            }
+
+            .floating-notes-link {
+                bottom: 20px;
+                left: 15px;
+                padding: 10px 15px;
+            }
+
+            .floating-notes-text {
+                display: none;
+            }
+
+            .floating-notes-arrow {
+                display: none;
+            }
+
+            .popup-box {
+                padding: 30px 20px;
+            }
+
+            .popup-features {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+                padding-right: 55px;
+            }
+
+            .progress-sidebar {
+                width: 45px;
+                padding: 15px 5px;
+            }
+
+            .progress-bar-vertical {
+                height: 150px;
+                width: 8px;
+            }
+
+            .progress-percentage {
+                font-size: 0.9rem;
+            }
+
+            .progress-count {
+                font-size: 0.7rem;
+            }
+
+            .scroll-top-btn {
+                right: 55px;
+                bottom: 20px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .scroll-top-btn::before {
+                font-size: 18px;
+            }
+
+            .chapter-section {
+                padding: 15px;
+            }
+
+            .task-item {
+                gap: 10px;
+            }
+
+            .checkbox-wrapper input[type="checkbox"] {
+                width: 22px;
+                height: 22px;
+            }
+
+            .task-text {
+                font-size: 0.95rem;
+            }
+
+            .floating-notes-link {
+                width: 50px;
+                height: 50px;
+                padding: 0;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            .floating-notes-icon {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- POPUP OVERLAY -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box">
+            <button class="popup-close" id="popupClose">✕</button>
+            
+            <div class="popup-icon">📚</div>
+            
+            <span class="popup-badge">New Resource Available</span>
+            
+            <h2 class="popup-title">Complete <span>Notes</span> Ready!</h2>
+            
+            <p class="popup-description">
+                Don't waste time writing notes! Access comprehensive chapter-wise notes with important points, tables, 6-marker questions with Detailed answers — all in one place.
+            </p>
+            
+            <div class="popup-features">
+                <div class="popup-feature">
+                    <span class="popup-feature-icon">✓</span>
+                    <span>All 10 Chapters</span>
+                </div>
+                <div class="popup-feature">
+                    <span class="popup-feature-icon">✓</span>
+                    <span>Long Answers</span>
+                </div>
+                <div class="popup-feature">
+                    <span class="popup-feature-icon">✓</span>
+                    <span>Important Articles</span>
+                </div>
+            </div>
+            
+            <a href="https://misogynist.netlify.app" target="_blank" class="popup-btn">
+                <span>Open Complete Notes</span>
+                <span class="popup-btn-arrow">→</span>
+            </a>
+            
+            <span class="popup-skip" id="popupSkip">I'll check later, continue to planner</span>
+        </div>
+    </div>
+
+    <!-- FLOATING NOTES LINK - BOTTOM LEFT -->
+    <a href="https://misogynist.netlify.app" target="_blank" class="floating-notes-link">
+        <span class="floating-notes-icon">📖</span>
+        <div class="floating-notes-text">
+            <span class="floating-notes-label">Access</span>
+            <span class="floating-notes-title">Complete Notes</span>
+        </div>
+        <span class="floating-notes-arrow">→</span>
+    </a>
+
+    <!-- VERTICAL PROGRESS BAR - RIGHT SIDE -->
+    <div class="progress-sidebar">
+        <span class="progress-percentage" id="progressText">0%</span>
+        <div class="progress-bar-vertical">
+            <div class="progress-fill-vertical" id="progressFill"></div>
+        </div>
+        <span class="progress-count" id="progressCount">0/38</span>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Study Planner</h1>
+            <p>Indian Constitution at Work</p>
+        </header>
+
+        <!-- TONIGHT BLOCK -->
+        <div class="time-block">
+            <div class="time-header">
+                <h2>◈ TONIGHT</h2>
+                <span class="time-badge">NOW → 12:00 AM</span>
+            </div>
+
+            <!-- Chapter 7 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 7 — Federalism
+                    <span class="marks-badge">15-18 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task1">
+                        </div>
+                        <span class="task-text">Make table: <span class="highlight">Union List | State List | Concurrent List</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task2">
+                        </div>
+                        <span class="task-text">Write: <span class="important">Residuary Powers = Union (Article 248)</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task3">
+                        </div>
+                        <span class="task-text">Read all NCERT boxes & examples</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task4">
+                        </div>
+                        <span class="task-text">Read last page summary — 2 times</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task5">
+                        </div>
+                        <span class="task-text">Practice 6-marker: <span class="highlight">"Why is Indian federalism 'holding together'?"</span></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Chapter 6 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 6 — Judiciary
+                    <span class="marks-badge">12-15 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task6">
+                        </div>
+                        <span class="task-text">Notes: Independence of Judiciary (tenure, salary, removal, appointment)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task7">
+                        </div>
+                        <span class="task-text">Learn: <span class="important">PIL + Judicial Review + Judicial Activism</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task8">
+                        </div>
+                        <span class="task-text">Memorize 5 Writs: <span class="highlight">Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task9">
+                        </div>
+                        <span class="task-text">Practice 6-marker: "How is independence of judiciary ensured?"</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Chapter 4 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 4 — Executive
+                    <span class="marks-badge">12 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task10">
+                        </div>
+                        <span class="task-text">Make table: <span class="highlight">President (Nominal) vs Prime Minister (Real)</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task11">
+                        </div>
+                        <span class="task-text">Discretionary powers (3): Hung parliament, Returning bill, CJI appointment</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task12">
+                        </div>
+                        <span class="task-text">Read: <span class="important">Governor controversies</span> (last 3 pages)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task13">
+                        </div>
+                        <span class="task-text">Practice 4-marker: "President is nominal executive — explain"</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Chapter 5 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 5 — Legislature
+                    <span class="marks-badge">12 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task14">
+                        </div>
+                        <span class="task-text">Write 5 points: <span class="important">Why Lok Sabha > Rajya Sabha</span></span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task15">
+                        </div>
+                        <span class="task-text">Types of Bills: Money Bill (LS only) vs Ordinary Bill (both equal)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task16">
+                        </div>
+                        <span class="task-text">Parliamentary Committees names: Public Accounts, Estimates</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task17">
+                        </div>
+                        <span class="task-text">Practice 4-marker: "Powers of Lok Sabha greater than Rajya Sabha"</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Chapter 2 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 2 — Rights in Constitution
+                    <span class="marks-badge">10-12 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task18">
+                        </div>
+                        <span class="task-text">Make table: <span class="highlight">FRs vs DPSPs</span> (4 differences)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task19">
+                        </div>
+                        <span class="task-text">Article 21 expansions: environment, education, privacy, livelihood</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task20">
+                        </div>
+                        <span class="task-text">Revise 5 Writs (already done above)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Chapter 8 -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Chapter 8 — Local Governments
+                    <span class="marks-badge">8-10 Marks</span>
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task21">
+                        </div>
+                        <span class="task-text"><span class="important">73rd Amendment</span> = Panchayati Raj (Rural)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task22">
+                        </div>
+                        <span class="task-text"><span class="important">74th Amendment</span> = Municipalities (Urban)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task23">
+                        </div>
+                        <span class="task-text">3-Tier: Gram Panchayat → Block → District</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task24">
+                        </div>
+                        <span class="task-text">Problems: Lack of funds, State interference</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Before Sleep -->
+            <div class="chapter-section">
+                <h3 class="chapter-title">
+                    Before Sleep (11:30 PM - 12:00 AM)
+                </h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task25">
+                        </div>
+                        <span class="task-text">Chapter 9: <span class="important">Article 368</span> (Amendment procedure)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task26">
+                        </div>
+                        <span class="task-text"><span class="highlight">Basic Structure Doctrine</span> — Kesavananda Bharati case</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task27">
+                        </div>
+                        <span class="task-text">Revise all 6 tables you made</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task28">
+                        </div>
+                        <span class="task-text">🛏️ SLEEP BY 12:00 AM SHARP</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MORNING BLOCK -->
+        <div class="time-block">
+            <div class="time-header">
+                <h2>◈ MORNING</h2>
+                <span class="time-badge">6:30 AM → 7:40 AM</span>
+            </div>
+
+            <div class="chapter-section">
+                <h3 class="chapter-title">6:30 - 6:40 AM</h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task29">
+                        </div>
+                        <span class="task-text">Fresh up + Breakfast (DON'T touch books yet)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="chapter-section">
+                <h3 class="chapter-title">6:40 - 7:10 AM — Rapid Revision</h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task30">
+                        </div>
+                        <span class="task-text">Read all 6 tables (5 min each)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task31">
+                        </div>
+                        <span class="task-text">Flip NCERT: Bold headings + Boxes + Last paragraphs</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task32">
+                        </div>
+                        <span class="task-text">Chapter 1 + 10: Read last 2 pages only (Preamble, Objective Resolution)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="chapter-section">
+                <h3 class="chapter-title">7:10 - 7:25 AM — Final Sheet</h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task33">
+                        </div>
+                        <span class="task-text">Write all <span class="highlight">Article numbers</span> (13, 21, 32, 368, 248)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task34">
+                        </div>
+                        <span class="task-text">Write all <span class="highlight">Case names</span> (Kesavananda, Maneka Gandhi, Minerva Mills)</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task35">
+                        </div>
+                        <span class="task-text">Write all <span class="highlight">Amendment numbers</span> (42nd, 44th, 73rd, 74th, 101st)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="chapter-section">
+                <h3 class="chapter-title">7:25 - 7:40 AM — Go Time</h3>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task36">
+                        </div>
+                        <span class="task-text">Reach school + Revise one-sheet</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task37">
+                        </div>
+                        <span class="task-text">Deep breaths — Stay calm</span>
+                    </li>
+                    <li class="task-item">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="task38">
+                        </div>
+                        <span class="task-text"><span class="important">DON'T discuss with friends</span></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RULES SECTION -->
+        <div class="rules-section">
+            <h3>◆ SURVIVAL RULES</h3>
+            <div class="rules-grid">
+                <div class="rule-item do">Keep water + light snacks nearby</div>
+                <div class="rule-item dont">No social media</div>
+                <div class="rule-item do">10 min break after every 60 min</div>
+                <div class="rule-item dont">No full chapter reading</div>
+                <div class="rule-item do">Phone on airplane mode</div>
+                <div class="rule-item dont">No YouTube videos</div>
+                <div class="rule-item do">Sleep by 12 AM no matter what</div>
+                <div class="rule-item dont">Don't panic in exam</div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="decorative-line"></div>
+            <p>"Excellence is not a destination, it is a continuous journey."</p>
+            <div class="decorative-line"></div>
+            <p style="margin-top: 20px; font-size: 0.95rem; color: var(--text-secondary);">Go crush it tomorrow! 🔥</p>
+        </footer>
+    </div>
+
+    <!-- FLOATING SCROLL TO TOP BUTTON -->
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Go to top"></button>
+
+    <script>
+        // POPUP FUNCTIONALITY
+        const popupOverlay = document.getElementById('popupOverlay');
+        const popupClose = document.getElementById('popupClose');
+        const popupSkip = document.getElementById('popupSkip');
+
+        function closePopup() {
+            popupOverlay.classList.add('hidden');
+            // Save that user has seen the popup
+            localStorage.setItem('popupSeen', 'true');
+        }
+
+        popupClose.addEventListener('click', closePopup);
+        popupSkip.addEventListener('click', closePopup);
+
+        // Close popup when clicking outside
+        popupOverlay.addEventListener('click', function(e) {
+            if (e.target === popupOverlay) {
+                closePopup();
+            }
+        });
+
+        // Check if popup was already seen (uncomment below to show only once)
+        // if (localStorage.getItem('popupSeen') === 'true') {
+        //     popupOverlay.classList.add('hidden');
+        // }
+
+        // PROGRESS FUNCTIONALITY
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const progressCount = document.getElementById('progressCount');
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        const totalTasks = checkboxes.length;
+
+        function updateProgress() {
+            const checkedCount = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const percentage = Math.round((checkedCount / totalTasks) * 100);
+            progressFill.style.height = percentage + '%';
+            progressText.textContent = percentage + '%';
+            progressCount.textContent = checkedCount + '/' + totalTasks;
+        }
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                this.closest('.task-item').classList.toggle('completed', this.checked);
+                updateProgress();
+            });
+        });
+
+        // Load saved progress
+        const savedProgress = JSON.parse(localStorage.getItem('studyProgress') || '{}');
+        checkboxes.forEach(checkbox => {
+            if (savedProgress[checkbox.id]) {
+                checkbox.checked = true;
+                checkbox.closest('.task-item').classList.add('completed');
+            }
+        });
+        updateProgress();
+
+        // Save progress
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const progress = {};
+                checkboxes.forEach(cb => {
+                    progress[cb.id] = cb.checked;
+                });
+                localStorage.setItem('studyProgress', JSON.stringify(progress));
+            });
+        });
+
+        // Scroll to top button functionality
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
